@@ -36,6 +36,9 @@ export default function RootLayout({
                 <Link href="/media" style={navLink}>
                     Media
                 </Link>
+                <Link href="/prompt_chains" style={navLink}>
+                    Prompt chains
+                </Link>
                 <Link href="/votes" style={navLink}>
                     Votes
                 </Link>

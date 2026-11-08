@@ -13,9 +13,13 @@ export default async function AdminLayout({
 
     if (!user) redirect("/login");
 
-    const { data: isAdmin } = await supabase.rpc("is_admin");
+    const { data: profile } = await supabase
+        .from("profiles")
+        .select("is_superadmin")
+        .eq("id", user.id)
+        .maybeSingle();
 
-    if (!isAdmin) {
+    if (profile?.is_superadmin !== true) {
         return (
             <main
                 style={{
@@ -24,17 +28,17 @@ export default async function AdminLayout({
                     alignItems: "center",
                     justifyContent: "center",
                     fontFamily: "system-ui, sans-serif",
-                    background: "#1a1a2e",
-                    color: "white",
+                    background: "#f6f7f9",
+                    color: "#1c2434",
                 }}
             >
-                <p>You don&apos;t have access to this area.</p>
+                <p>This area is restricted to superadmins.</p>
             </main>
         );
     }
 
     return (
-        <div style={{ padding: 24, background: "#f4f4f8", minHeight: "100vh" }}>
+        <div style={{ minHeight: "100vh" }}>
             {children}
         </div>
     );
