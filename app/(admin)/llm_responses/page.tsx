@@ -1,16 +1,10 @@
 import { createClient } from "@/lib/supabase/server";
+import DataViewer from "../_components/DataViewer";
 
 export const dynamic = "force-dynamic";
 
 export default async function Page() {
     const supabase = await createClient();
-    const { data: rows } = await supabase.from("llm_responses").select("*");
-    return (
-        <main style={{ maxWidth: 700, margin: "0 auto" }}>
-            <h1 style={{ fontSize: 28 }}>LLM Responses</h1>
-            <pre style={{ background: "white", padding: 16, borderRadius: 12, overflow: "auto" }}>
-        {JSON.stringify(rows, null, 2)}
-      </pre>
-        </main>
-    );
+    const { data: rows, error } = await supabase.from("llm_responses").select("*");
+    return <DataViewer title="LLM responses" rows={(rows ?? []) as Record<string, unknown>[]} error={error?.message ?? null} />;
 }

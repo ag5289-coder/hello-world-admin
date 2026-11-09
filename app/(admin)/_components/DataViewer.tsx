@@ -1,0 +1,3 @@
+export default function DataViewer({ title, rows, error }: { title: string; rows: Record<string, unknown>[]; error: string | null }) {
+  return <main className="admin-records"><div className="admin-records-heading"><div><h1>{title}</h1><p>{rows.length} record{rows.length === 1 ? "" : "s"}</p></div></div>{error && <div className="admin-record-alert">Could not load data: {error}</div>}{rows.map((row, index) => <article className="admin-record-card" key={String(row.id ?? index)}><pre className="admin-json-view">{JSON.stringify(row, null, 2)}</pre></article>)}{!rows.length && !error && <p className="admin-record-empty">No records found.</p>}</main>;
+}

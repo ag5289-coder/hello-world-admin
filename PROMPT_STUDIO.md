@@ -2,6 +2,12 @@
 
 Prompt Studio lives in the `hello-world-admin` Next.js project at `/prompt_chains`.
 
+## Admin screens
+
+The admin navigation includes profiles/users, votes, prompt chains and steps, prompt-chain mix, terms, generated media, generation requests, AI generation examples, LLM models/providers/responses, allowed signup domains, and whitelisted email addresses. New management tables are created by `supabase/migrations/202611080001_admin_resources.sql`; apply it after the prompt-chain migration if it has not already been applied. The admin checks `profiles.is_superadmin`, and the new tables use matching superadmin-only RLS policies.
+
+LLM provider records store the name of a Vercel environment variable, not an API secret. Provider secrets should stay in Vercel environment variables.
+
 ## Supabase
 
 Apply `supabase/migrations/202611070001_prompt_chain_studio.sql` to the Supabase project connected to this admin app. The migration creates or extends `prompt_chains`, `prompt_chain_steps`, and `prompt_chain_runs`, adds the ordered-step RPC, and limits row access to signed-in profiles whose `is_superadmin` value is true. The admin route also checks `profiles.is_superadmin` on the server before rendering.

@@ -26,7 +26,7 @@ export default function RootLayout({
                 Admin
             </Link>
 
-            <div style={{ display: "flex", gap: 20, alignItems: "center", fontSize: 14 }}>
+            <div style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap", fontSize: 13 }}>
                 <Link href="/dashboard" style={navLink}>
                     Dashboard
                 </Link>
@@ -38,6 +38,36 @@ export default function RootLayout({
                 </Link>
                 <Link href="/prompt_chains" style={navLink}>
                     Prompt chains
+                </Link>
+                <Link href="/prompt_chain_mix" style={navLink}>
+                    Chain mix
+                </Link>
+                <Link href="/prompt-chain-steps" style={navLink}>
+                    Chain steps
+                </Link>
+                <Link href="/generation_requests" style={navLink}>
+                    Generation requests
+                </Link>
+                <Link href="/ai_generation_examples" style={navLink}>
+                    AI examples
+                </Link>
+                <Link href="/terms" style={navLink}>
+                    Terms
+                </Link>
+                <Link href="/llm_models" style={navLink}>
+                    LLM models
+                </Link>
+                <Link href="/llm_providers" style={navLink}>
+                    LLM providers
+                </Link>
+                <Link href="/llm_responses" style={navLink}>
+                    LLM responses
+                </Link>
+                <Link href="/allowed_signup_domains" style={navLink}>
+                    Signup domains
+                </Link>
+                <Link href="/whitelisted_emails" style={navLink}>
+                    Whitelisted emails
                 </Link>
                 <Link href="/votes" style={navLink}>
                     Votes
