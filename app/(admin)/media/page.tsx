@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import DeleteButton from "./DeleteButton";
 import EditForm from "./EditForm";
+import CreateForm from "./CreateForm";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,7 @@ export default async function MediaPage() {
         <main style={{ maxWidth: 700, margin: "0 auto" }}>
             <h1 style={{ fontSize: 28, margin: "0 0 24px" }}>Media</h1>
             {error && <div className="admin-record-alert">Could not load generated media: {error.message}</div>}
+            <CreateForm />
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
                 {generations?.map((g) => (
                     <div key={g.id} style={{ background: "white", borderRadius: 12, padding: 16 }}>

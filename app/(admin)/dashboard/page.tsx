@@ -3,27 +3,27 @@ import { createClient } from "@/lib/supabase/server";
 export default async function DashboardPage() {
     const supabase = await createClient();
 
-    const { count: userCount } = await supabase
+    const [{ count: userCount, error: usersError }, { count: memeCount, error: mediaError }, { count: voteCount, error: votesError }] = await Promise.all([
+      supabase
         .from("profiles")
-        .select("*", { count: "exact", head: true });
-
-    const { count: memeCount } = await supabase
+        .select("*", { count: "exact", head: true }),
+      supabase
         .from("generations")
-        .select("*", { count: "exact", head: true });
-
-    const { count: voteCount } = await supabase
+        .select("*", { count: "exact", head: true }),
+      supabase
         .from("votes")
-        .select("*", { count: "exact", head: true });
+        .select("*", { count: "exact", head: true }),
+    ]);
 
-    const { data: generations } = await supabase
+    const [{ data: generations, error: generationsError }, { data: votes, error: voteRowsError }, { data: profiles, error: profilesError }] = await Promise.all([
+      supabase
         .from("generations")
-        .select("id, prompt, template, user_id");
-
-    const { data: votes } = await supabase.from("votes").select("generation_id, value");
-
-    const { data: profiles } = await supabase
+        .select("id, prompt, template, user_id"),
+      supabase.from("votes").select("generation_id, value"),
+      supabase
         .from("profiles")
-        .select("id, first_name, last_name");
+        .select("id, first_name, last_name"),
+    ]);
 
     const scoreByGen = new Map<string, number>();
     votes?.forEach((v) => {
@@ -53,6 +53,7 @@ export default async function DashboardPage() {
     return (
         <main style={{ padding: 32, maxWidth: 900, margin: "0 auto" }}>
             <h1 style={{ fontSize: 28, margin: "0 0 24px" }}>Dashboard</h1>
+            {[usersError, mediaError, votesError, generationsError, voteRowsError, profilesError].some(Boolean) && <div className="admin-record-alert">Some dashboard data could not be loaded. Check the users, generations, and votes table permissions and schema.</div>}
 
             <div
                 style={{

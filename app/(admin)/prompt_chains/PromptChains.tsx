@@ -31,7 +31,10 @@ export default function PromptChains({ initialChains, initialSteps, initialRuns,
 
   useEffect(() => {
     const storedTheme = window.localStorage.getItem("prompt-studio-theme");
-    if (storedTheme === "light" || storedTheme === "dark" || storedTheme === "system") setTheme(storedTheme);
+    if (storedTheme === "light" || storedTheme === "dark" || storedTheme === "system") {
+      const frame = window.requestAnimationFrame(() => setTheme(storedTheme));
+      return () => window.cancelAnimationFrame(frame);
+    }
   }, []);
 
   async function addChain(event: React.FormEvent) {

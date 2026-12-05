@@ -4,13 +4,10 @@ export const dynamic = "force-dynamic";
 
 export default async function Page() {
     const supabase = await createClient();
-    const { data: rows } = await supabase.from("prompt_chain_steps").select("*");
-    return (
-        <main style={{ maxWidth: 700, margin: "0 auto" }}>
-            <h1 style={{ fontSize: 28 }}>Prompt Chain Steps</h1>
-            <pre style={{ background: "white", padding: 16, borderRadius: 12, overflow: "auto" }}>
-        {JSON.stringify(rows, null, 2)}
-      </pre>
-        </main>
-    );
+    const { data: rows, error } = await supabase.from("prompt_chain_steps").select("*").order("prompt_chain_id").order("step_order");
+    return <main className="admin-records">
+        <h1>Prompt Chain Steps</h1>
+        {error && <div className="admin-record-alert">Could not load prompt-chain steps: {error.message}</div>}
+        <pre className="admin-json-editor" style={{ background: "white" }}>{JSON.stringify(rows ?? [], null, 2)}</pre>
+    </main>;
 }

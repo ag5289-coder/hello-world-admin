@@ -10,30 +10,44 @@ export default function TermsManager({ initialTerms }: { initialTerms: Term[] })
     const [terms, setTerms] = useState(initialTerms);
     const [newTerm, setNewTerm] = useState("");
     const [newDef, setNewDef] = useState("");
+    const [message, setMessage] = useState("");
+    const [busy, setBusy] = useState(false);
 
     const handleCreate = async () => {
-        if (!newTerm.trim()) return;
+        if (!newTerm.trim()) { setMessage("Enter a term first."); return; }
+        setBusy(true);
+        setMessage("");
         const { data, error } = await supabase
             .from("terms")
-            .insert({ term: newTerm, definition: newDef })
+            .insert({ term: newTerm.trim(), definition: newDef.trim() || null })
             .select()
             .single();
-        if (!error && data) {
+        if (error) setMessage(`Could not create term: ${error.message}`);
+        else if (data) {
             setTerms([...terms, data]);
             setNewTerm("");
             setNewDef("");
+            setMessage("Term created.");
         }
+        setBusy(false);
     };
 
-    const handleUpdate = async (id: string, field: "term" | "definition", value: string) => {
-        setTerms(terms.map((t) => (t.id === id ? { ...t, [field]: value } : t)));
-        await supabase.from("terms").update({ [field]: value }).eq("id", id);
+    const handleUpdate = async (term: Term) => {
+        if (!term.term.trim()) { setMessage("Term cannot be empty."); return; }
+        setBusy(true);
+        setMessage("");
+        const { error } = await supabase.from("terms").update({ term: term.term.trim(), definition: term.definition?.trim() || null }).eq("id", term.id);
+        setMessage(error ? `Could not save term: ${error.message}` : "Term saved.");
+        setBusy(false);
     };
 
     const handleDelete = async (id: string) => {
         if (!confirm("Delete this term?")) return;
-        await supabase.from("terms").delete().eq("id", id);
-        setTerms(terms.filter((t) => t.id !== id));
+        setBusy(true);
+        const { error } = await supabase.from("terms").delete().eq("id", id);
+        if (error) setMessage(`Could not delete term: ${error.message}`);
+        else { setTerms(terms.filter((t) => t.id !== id)); setMessage("Term deleted."); }
+        setBusy(false);
     };
 
     return (
@@ -51,25 +65,29 @@ export default function TermsManager({ initialTerms }: { initialTerms: Term[] })
                     placeholder="Definition"
                     style={{ ...inputStyle, marginTop: 8 }}
                 />
-                <button onClick={handleCreate} style={{ ...btn, marginTop: 8 }}>
+                <button onClick={handleCreate} disabled={busy} style={{ ...btn, marginTop: 8 }}>
                     Add term
                 </button>
             </div>
+            {message && <p role="status" className={message.startsWith("Could not") || message.startsWith("Enter") || message.startsWith("Term cannot") ? "admin-record-error" : "admin-record-message"}>{message}</p>}
 
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {terms.map((t) => (
                     <div key={t.id} style={{ background: "white", borderRadius: 12, padding: 16 }}>
                         <input
                             value={t.term}
-                            onChange={(e) => handleUpdate(t.id, "term", e.target.value)}
+                            onChange={(e) => setTerms(terms.map((term) => term.id === t.id ? { ...term, term: e.target.value } : term))}
                             style={inputStyle}
                         />
                         <input
                             value={t.definition ?? ""}
-                            onChange={(e) => handleUpdate(t.id, "definition", e.target.value)}
+                            onChange={(e) => setTerms(terms.map((term) => term.id === t.id ? { ...term, definition: e.target.value } : term))}
                             style={{ ...inputStyle, marginTop: 8 }}
                         />
-                        <button onClick={() => handleDelete(t.id)} style={{ ...deleteBtn, marginTop: 8 }}>
+                        <button onClick={() => handleUpdate(t)} disabled={busy} style={{ ...btn, marginTop: 8, marginRight: 8 }}>
+                            Save
+                        </button>
+                        <button onClick={() => handleDelete(t.id)} disabled={busy} style={{ ...deleteBtn, marginTop: 8 }}>
                             Delete
                         </button>
                     </div>

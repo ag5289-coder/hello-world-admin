@@ -2,13 +2,14 @@ import { createClient } from "@/lib/supabase/server";
 
 export default async function UsersPage() {
     const supabase = await createClient();
-    const { data: profiles } = await supabase
+    const { data: profiles, error } = await supabase
         .from("profiles")
         .select("id, first_name, last_name, is_superadmin, avatar_url");
 
     return (
         <main style={{ maxWidth: 900, margin: "0 auto" }}>
             <h1 style={{ fontSize: 28, margin: "0 0 24px" }}>Users</h1>
+            {error && <div className="admin-record-alert">Could not load users: {error.message}</div>}
             <table style={{ width: "100%", borderCollapse: "collapse", background: "white", borderRadius: 12, overflow: "hidden" }}>
                 <thead>
                 <tr style={{ background: "#f0f0f5", textAlign: "left" }}>
