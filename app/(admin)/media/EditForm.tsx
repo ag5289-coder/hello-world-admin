@@ -23,47 +23,28 @@ export default function EditForm({
     };
 
     return (
-        <div>
-            <p style={{ fontSize: 13, color: "#888", margin: "0 0 8px" }}>
+        <div className="admin-media-edit">
+            <p className="admin-media-prompt">
                 {generation.template} — &quot;{generation.prompt}&quot;
             </p>
             <input
                 value={topText}
                 onChange={(e) => setTopText(e.target.value)}
-                style={inputStyle}
+                className="admin-term-input"
                 placeholder="Top text"
             />
             <input
                 value={bottomText}
                 onChange={(e) => setBottomText(e.target.value)}
-                style={{ ...inputStyle, marginTop: 8 }}
+                className="admin-term-input"
                 placeholder="Bottom text"
             />
-            <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 8 }}>
-                <button onClick={handleSave} style={saveBtn}>
+            <div className="admin-media-actions">
+                <button onClick={handleSave} className="admin-record-primary">
                     Save
                 </button>
-                {status && <span style={{ fontSize: 12, color: "#888" }}>{status}</span>}
+                {status && <span className="admin-media-status" role="status">{status}</span>}
             </div>
         </div>
     );
 }
-
-const inputStyle: React.CSSProperties = {
-    width: "100%",
-    padding: "8px 10px",
-    borderRadius: 8,
-    border: "1px solid #ccc",
-    fontSize: 14,
-    boxSizing: "border-box",
-};
-
-const saveBtn: React.CSSProperties = {
-    background: "#1a1a2e",
-    color: "white",
-    border: "none",
-    borderRadius: 6,
-    padding: "6px 14px",
-    fontSize: 13,
-    cursor: "pointer",
-};

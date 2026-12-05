@@ -20,13 +20,13 @@ export default async function MediaPage() {
         .order("created_at", { ascending: false });
 
     return (
-        <main style={{ maxWidth: 700, margin: "0 auto" }}>
-            <h1 style={{ fontSize: 28, margin: "0 0 24px" }}>Media</h1>
+        <main className="admin-page">
+            <div className="admin-page-heading"><div><p className="admin-eyebrow">COMMUNITY CONTENT</p><h1>Generated media</h1><p className="admin-page-subtitle">Review and manage media created in the app.</p></div><span className="admin-page-count">{generations?.length ?? 0} items</span></div>
             {error && <div className="admin-record-alert">Could not load generated media: {error.message}</div>}
             <CreateForm />
-            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <div className="admin-media-list">
                 {generations?.map((g) => (
-                    <div key={g.id} style={{ background: "white", borderRadius: 12, padding: 16 }}>
+                    <div key={g.id} className="admin-media-card">
                         {TEMPLATE_SRC[g.template] && <div className="admin-meme-preview"><img src={TEMPLATE_SRC[g.template]} alt={`${g.template} meme template`} /><span className="admin-meme-top">{g.top_text}</span><span className="admin-meme-bottom">{g.bottom_text}</span></div>}
                         <EditForm generation={g} />
                         <div style={{ marginTop: 10, display: "flex", justifyContent: "flex-end" }}>

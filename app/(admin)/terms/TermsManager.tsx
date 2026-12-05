@@ -52,42 +52,42 @@ export default function TermsManager({ initialTerms }: { initialTerms: Term[] })
 
     return (
         <div>
-            <div style={{ background: "white", borderRadius: 12, padding: 16, marginBottom: 16 }}>
+            <div className="admin-term-create">
                 <input
                     value={newTerm}
                     onChange={(e) => setNewTerm(e.target.value)}
                     placeholder="New term"
-                    style={inputStyle}
+                    className="admin-term-input"
                 />
                 <input
                     value={newDef}
                     onChange={(e) => setNewDef(e.target.value)}
                     placeholder="Definition"
-                    style={{ ...inputStyle, marginTop: 8 }}
+                    className="admin-term-input"
                 />
-                <button onClick={handleCreate} disabled={busy} style={{ ...btn, marginTop: 8 }}>
+                <button onClick={handleCreate} disabled={busy} className="admin-record-primary">
                     Add term
                 </button>
             </div>
             {message && <p role="status" className={message.startsWith("Could not") || message.startsWith("Enter") || message.startsWith("Term cannot") ? "admin-record-error" : "admin-record-message"}>{message}</p>}
 
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <div className="admin-term-list">
                 {terms.map((t) => (
-                    <div key={t.id} style={{ background: "white", borderRadius: 12, padding: 16 }}>
+                    <div key={t.id} className="admin-term-card">
                         <input
                             value={t.term}
                             onChange={(e) => setTerms(terms.map((term) => term.id === t.id ? { ...term, term: e.target.value } : term))}
-                            style={inputStyle}
+                            className="admin-term-input"
                         />
                         <input
                             value={t.definition ?? ""}
                             onChange={(e) => setTerms(terms.map((term) => term.id === t.id ? { ...term, definition: e.target.value } : term))}
-                            style={{ ...inputStyle, marginTop: 8 }}
+                            className="admin-term-input"
                         />
-                        <button onClick={() => handleUpdate(t)} disabled={busy} style={{ ...btn, marginTop: 8, marginRight: 8 }}>
+                        <button onClick={() => handleUpdate(t)} disabled={busy} className="admin-record-primary">
                             Save
                         </button>
-                        <button onClick={() => handleDelete(t.id)} disabled={busy} style={{ ...deleteBtn, marginTop: 8 }}>
+                        <button onClick={() => handleDelete(t.id)} disabled={busy} className="admin-term-delete">
                             Delete
                         </button>
                     </div>
@@ -96,24 +96,3 @@ export default function TermsManager({ initialTerms }: { initialTerms: Term[] })
         </div>
     );
 }
-
-const inputStyle: React.CSSProperties = {
-    width: "100%",
-    padding: "8px 10px",
-    borderRadius: 8,
-    border: "1px solid #ccc",
-    fontSize: 14,
-    boxSizing: "border-box",
-};
-
-const btn: React.CSSProperties = {
-    background: "#1a1a2e",
-    color: "white",
-    border: "none",
-    borderRadius: 6,
-    padding: "6px 14px",
-    fontSize: 13,
-    cursor: "pointer",
-};
-
-const deleteBtn: React.CSSProperties = { ...btn, background: "#c0392b" };

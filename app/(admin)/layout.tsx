@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
+import AdminShell from "./_components/AdminShell";
 
 export default async function AdminLayout({
                                               children,
@@ -37,9 +38,5 @@ export default async function AdminLayout({
         );
     }
 
-    return (
-        <div style={{ minHeight: "100vh" }}>
-            {children}
-        </div>
-    );
+    return <AdminShell email={user.email ?? "Superadmin"}>{children}</AdminShell>;
 }
